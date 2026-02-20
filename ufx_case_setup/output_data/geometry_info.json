@@ -1,0 +1,504 @@
+{
+  "geometry_part_ID": [
+    "Body_Exterior_Front",
+    "Body_Exterior_Grille_Bars",
+    "Body_Exterior_Mirror_Left",
+    "Body_Exterior_Mirror_Right",
+    "Monitor_Surface_Grille",
+    "Other",
+    "Porous_Media_Condenser_Inlet",
+    "Porous_Media_Condenser_Outlet",
+    "Porous_Media_Condenser_Walls",
+    "Porous_Media_Low_Temperature_Radiator_Inlet",
+    "Porous_Media_Low_Temperature_Radiator_Outlet",
+    "Porous_Media_Low_Temperature_Radiator_Walls",
+    "Porous_Media_Transmission_Oil_Cooler_Inlet",
+    "Porous_Media_Transmission_Oil_Cooler_Outlet",
+    "Porous_Media_Transmission_Oil_Cooler_Walls",
+    "Underbody_Diffuser_Rear_Extended",
+    "Underbody_Shield_Rear_Baffle_Extended",
+    "Underbody_Tire_Spolier_Front_Left_RL7",
+    "Underbody_Tire_Spolier_Front_Right_RL7",
+    "Underbody_Tire_Spolier_Rear_Left_RL7",
+    "Underbody_Tire_Spolier_Rear_Right_RL7",
+    "VREV_Wheel_Spokes_Front_Left",
+    "VREV_Wheel_Spokes_Front_Right",
+    "VREV_Wheel_Spokes_Rear_Left",
+    "VREV_Wheel_Spokes_Rear_Right",
+    "Wheel_Rim_Front_Left_17Inch",
+    "Wheel_Rim_Front_Right_17Inch",
+    "Wheel_Rim_Rear_Left",
+    "Wheel_Rim_Rear_Right",
+    "Wheel_Spokes_Front_Left_17Inch",
+    "Wheel_Spokes_Front_Right_17Inch",
+    "Wheel_Spokes_Rear_Left",
+    "Wheel_Spokes_Rear_Right",
+    "Wheel_Tire_Front_Left_17Inch",
+    "Wheel_Tire_Front_Right_17Inch",
+    "Wheel_Tire_Rear_Left",
+    "Wheel_Tire_Rear_Right",
+    "Body_Exterior_Rear"
+  ],
+  "car_bounding_box": [
+    -0.907434,
+    4.357463,
+    -1.0677,
+    1.0677,
+    -0.01073,
+    1.41552
+  ],
+  "car_dimention": [
+    5.264897,
+    2.1354,
+    1.4262499999999998
+  ],
+  "bounding_box_list": {
+    "Body_Exterior_Front": [
+      -0.907434,
+      2.05012,
+      -0.952905,
+      0.952905,
+      0.161054,
+      1.41552
+    ],
+    "Body_Exterior_Grille_Bars": [
+      -0.829702,
+      -0.634112,
+      -0.757763,
+      0.757763,
+      0.271336,
+      0.341021
+    ],
+    "Body_Exterior_Mirror_Left": [
+      0.654805,
+      0.909424,
+      -1.0677,
+      -0.757773,
+      0.957783,
+      1.11358
+    ],
+    "Body_Exterior_Mirror_Right": [
+      0.654805,
+      0.909424,
+      0.757773,
+      1.0677,
+      0.957783,
+      1.11358
+    ],
+    "Monitor_Surface_Grille": [
+      -0.834774,
+      -0.631452,
+      -0.802148,
+      0.802148,
+      0.243771,
+      0.36012
+    ],
+    "Other": [
+      -0.717216,
+      3.841682,
+      -0.951194,
+      0.951194,
+      0.141693,
+      1.21013
+    ],
+    "Porous_Media_Condenser_Inlet": [
+      -0.716347,
+      -0.715455,
+      -0.168882,
+      0.161196,
+      0.256142,
+      0.420671
+    ],
+    "Porous_Media_Condenser_Outlet": [
+      -0.67413,
+      -0.673238,
+      -0.168851,
+      0.161226,
+      0.255973,
+      0.420502
+    ],
+    "Porous_Media_Condenser_Walls": [
+      -0.716347,
+      -0.673238,
+      -0.168882,
+      0.161226,
+      0.255973,
+      0.420671
+    ],
+    "Porous_Media_Low_Temperature_Radiator_Inlet": [
+      -0.701093,
+      -0.620612,
+      -0.616571,
+      -0.336878,
+      0.232862,
+      0.516995
+    ],
+    "Porous_Media_Low_Temperature_Radiator_Outlet": [
+      -0.662149,
+      -0.581668,
+      -0.605366,
+      -0.325672,
+      0.232862,
+      0.516994
+    ],
+    "Porous_Media_Low_Temperature_Radiator_Walls": [
+      -0.701093,
+      -0.581668,
+      -0.616571,
+      -0.325672,
+      0.232862,
+      0.516995
+    ],
+    "Porous_Media_Transmission_Oil_Cooler_Inlet": [
+      -0.701093,
+      -0.620612,
+      0.336878,
+      0.616571,
+      0.232862,
+      0.516995
+    ],
+    "Porous_Media_Transmission_Oil_Cooler_Outlet": [
+      -0.662149,
+      -0.581668,
+      0.325672,
+      0.605366,
+      0.232862,
+      0.516994
+    ],
+    "Porous_Media_Transmission_Oil_Cooler_Walls": [
+      -0.701093,
+      -0.581668,
+      0.325672,
+      0.616571,
+      0.232862,
+      0.516995
+    ],
+    "Underbody_Diffuser_Rear_Extended": [
+      3.224295,
+      4.281024,
+      -0.907317,
+      0.907317,
+      0.16101,
+      0.318546
+    ],
+    "Underbody_Shield_Rear_Baffle_Extended": [
+      2.59984,
+      3.21925,
+      -0.620838,
+      0.620838,
+      0.161421,
+      0.173181
+    ],
+    "Underbody_Tire_Spolier_Front_Left_RL7": [
+      -0.440714,
+      -0.429407,
+      -0.87474,
+      -0.696864,
+      0.126424,
+      0.164198
+    ],
+    "Underbody_Tire_Spolier_Front_Right_RL7": [
+      -0.440714,
+      -0.429407,
+      0.696864,
+      0.874776,
+      0.126424,
+      0.164198
+    ],
+    "Underbody_Tire_Spolier_Rear_Left_RL7": [
+      2.58479,
+      2.5961,
+      0.696864,
+      0.874206,
+      0.126424,
+      0.168082
+    ],
+    "Underbody_Tire_Spolier_Rear_Right_RL7": [
+      2.58479,
+      2.5961,
+      -0.874206,
+      -0.696864,
+      0.126424,
+      0.167591
+    ],
+    "VREV_Wheel_Spokes_Front_Left": [
+      -0.286074,
+      0.286078,
+      -0.962666,
+      -0.86063,
+      0.079131,
+      0.651273
+    ],
+    "VREV_Wheel_Spokes_Front_Right": [
+      -0.286074,
+      0.286078,
+      0.86063,
+      0.962666,
+      0.079131,
+      0.651273
+    ],
+    "VREV_Wheel_Spokes_Rear_Left": [
+      2.75319,
+      3.32601,
+      -0.962666,
+      -0.861277,
+      0.069509,
+      0.642317
+    ],
+    "VREV_Wheel_Spokes_Rear_Right": [
+      2.75319,
+      3.32601,
+      0.861277,
+      0.962666,
+      0.069509,
+      0.642317
+    ],
+    "Wheel_Rim_Front_Left_17Inch": [
+      -0.297893,
+      0.297893,
+      -0.953306,
+      -0.693314,
+      0.067316,
+      0.663102
+    ],
+    "Wheel_Rim_Front_Right_17Inch": [
+      -0.297893,
+      0.297893,
+      0.693314,
+      0.953306,
+      0.067316,
+      0.663102
+    ],
+    "Wheel_Rim_Rear_Left": [
+      2.74171,
+      3.33743,
+      -0.953306,
+      -0.693314,
+      0.058024,
+      0.653801
+    ],
+    "Wheel_Rim_Rear_Right": [
+      2.74171,
+      3.33743,
+      0.693314,
+      0.953306,
+      0.058024,
+      0.654121
+    ],
+    "Wheel_Spokes_Front_Left_17Inch": [
+      -0.286074,
+      0.286078,
+      -0.953306,
+      -0.862103,
+      0.079132,
+      0.651272
+    ],
+    "Wheel_Spokes_Front_Right_17Inch": [
+      -0.286074,
+      0.286078,
+      0.862103,
+      0.953306,
+      0.079132,
+      0.651272
+    ],
+    "Wheel_Spokes_Rear_Left": [
+      2.75319,
+      3.32601,
+      -0.953306,
+      -0.863096,
+      0.069509,
+      0.642317
+    ],
+    "Wheel_Spokes_Rear_Right": [
+      2.75319,
+      3.32601,
+      0.863096,
+      0.953306,
+      0.069509,
+      0.642317
+    ],
+    "Wheel_Tire_Front_Left_17Inch": [
+      -0.36729,
+      0.36381,
+      -0.954868,
+      -0.693948,
+      -0.002743,
+      0.728176
+    ],
+    "Wheel_Tire_Front_Right_17Inch": [
+      -0.36729,
+      0.36381,
+      0.693989,
+      0.95483,
+      -0.002743,
+      0.728176
+    ],
+    "Wheel_Tire_Rear_Left": [
+      2.67412,
+      3.40522,
+      -0.954868,
+      -0.693948,
+      -0.01073,
+      0.720189
+    ],
+    "Wheel_Tire_Rear_Right": [
+      2.67412,
+      3.40522,
+      0.693989,
+      0.95483,
+      -0.01073,
+      0.720189
+    ],
+    "Body_Exterior_Rear": [
+      2.03479,
+      4.357463,
+      -0.953195,
+      0.953195,
+      0.161074,
+      1.41391
+    ]
+  },
+  "wheel_info": {
+    "FR-LH": {
+      "solid_names": [
+        "VREV_Wheel_Spokes_Front_Left",
+        "Wheel_Rim_Front_Left_17Inch",
+        "Wheel_Spokes_Front_Left_17Inch",
+        "Wheel_Tire_Front_Left_17Inch"
+      ],
+      "rim_part_names": [
+        "VREV_Wheel_Spokes_Front_Left",
+        "Wheel_Spokes_Front_Left_17Inch"
+      ],
+      "axis": [
+        -4.909779454465024e-05,
+        0.9999988079071045,
+        0.0015364444116130471
+      ],
+      "center": [
+        1.9695766979666283e-06,
+        -0.9299915400526466,
+        0.36521599226439905
+      ]
+    },
+    "FR-RH": {
+      "solid_names": [
+        "VREV_Wheel_Spokes_Front_Right",
+        "Wheel_Rim_Front_Right_17Inch",
+        "Wheel_Spokes_Front_Right_17Inch",
+        "Wheel_Tire_Front_Right_17Inch"
+      ],
+      "rim_part_names": [
+        "VREV_Wheel_Spokes_Front_Right",
+        "Wheel_Spokes_Front_Right_17Inch"
+      ],
+      "axis": [
+        9.795508958632126e-05,
+        0.9999998807907104,
+        0.0005237364675849676
+      ],
+      "center": [
+        1.969615560656893e-06,
+        0.9299926028409331,
+        0.3652164098716145
+      ]
+    },
+    "RR-LH": {
+      "solid_names": [
+        "VREV_Wheel_Spokes_Rear_Left",
+        "Wheel_Rim_Rear_Left",
+        "Wheel_Spokes_Rear_Left",
+        "Wheel_Tire_Rear_Left"
+      ],
+      "rim_part_names": [
+        "VREV_Wheel_Spokes_Rear_Left",
+        "Wheel_Spokes_Rear_Left"
+      ],
+      "axis": [
+        0.0432567335665226,
+        0.9990516901016235,
+        0.004965516272932291
+      ],
+      "center": [
+        3.0396346227555955,
+        -0.9301624712717275,
+        0.3559274998895245
+      ]
+    },
+    "RR-RH": {
+      "solid_names": [
+        "VREV_Wheel_Spokes_Rear_Right",
+        "Wheel_Rim_Rear_Right",
+        "Wheel_Spokes_Rear_Right",
+        "Wheel_Tire_Rear_Right"
+      ],
+      "rim_part_names": [
+        "VREV_Wheel_Spokes_Rear_Right",
+        "Wheel_Spokes_Rear_Right"
+      ],
+      "axis": [
+        -0.043029721826314926,
+        0.9990606307983398,
+        -0.005133563652634621
+      ],
+      "center": [
+        3.0396281349448993,
+        0.9301604885905805,
+        0.35592674498872445
+      ]
+    }
+  },
+  "porous_info": {
+    "Porous_Media_Condenser_": {
+      "solid_names": [
+        "Porous_Media_Condenser_Inlet",
+        "Porous_Media_Condenser_Outlet",
+        "Porous_Media_Condenser_Walls"
+      ],
+      "axis": [
+        0.9999917149543762,
+        0.0007188914460130036,
+        -0.004004833288490772
+      ],
+      "center": [
+        -0.715900988401103,
+        -0.003843172033031874,
+        0.33840673309726677
+      ]
+    },
+    "Porous_Media_Low_Temperature_Radiator_": {
+      "solid_names": [
+        "Porous_Media_Low_Temperature_Radiator_Inlet",
+        "Porous_Media_Low_Temperature_Radiator_Outlet",
+        "Porous_Media_Low_Temperature_Radiator_Walls"
+      ],
+      "axis": [
+        0.9610095024108887,
+        0.2765154242515564,
+        -1.447443719371222e-05
+      ],
+      "center": [
+        -0.6608525333311469,
+        -0.4767245310231919,
+        0.3749285070920334
+      ]
+    },
+    "Porous_Media_Transmission_Oil_Cooler_": {
+      "solid_names": [
+        "Porous_Media_Transmission_Oil_Cooler_Inlet",
+        "Porous_Media_Transmission_Oil_Cooler_Outlet",
+        "Porous_Media_Transmission_Oil_Cooler_Walls"
+      ],
+      "axis": [
+        0.9610095024108887,
+        -0.2765154540538788,
+        -1.4497422853310127e-05
+      ],
+      "center": [
+        -0.6608524963140837,
+        0.4767244655466382,
+        0.37492848457393113
+      ]
+    }
+  }
+}

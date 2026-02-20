@@ -1,0 +1,138 @@
+{
+  "data_path": {
+    "stl_dir": "ufx_case_setup/stl_data",
+    "output_dir": "ufx_case_setup/output_data"
+  },
+  "stl_process_options": {
+    "DEBUG_MODE": true,
+    "PRECHECK": true,
+    "generate_obj": true,
+    "export_part_ID": true,
+    "calculate_car_bounding_box": true,
+    "generate_bounding_box_list": true,
+    "export_json": true,
+    "calculate_wheel": true,
+    "calculate_porous": true,
+    "car_boundary_box_with_exclude": true
+  },
+
+  "target_names": {
+    "wheel": ["Wheel_"],
+    "rim": ["_Spokes_"],
+    "porous": [
+      "Porous_Media_Condenser_",
+      "Porous_Media_Low_Temperature_Radiator_",
+      "Porous_Media_Transmission_Oil_Cooler_"
+    ],
+    "car_bounding_box": [""],
+    "baffle": ["_Baffle_"],
+    "triangle_splitting": [""]
+  },
+  
+  "setup_option":{
+    "simulation":{
+      "temperature_degree":true,
+      "simulation_time_with_FP": false
+    },
+    "meshing":{
+      "triangle_splitting": true,
+      "domain_bounding_box_relative":true,
+      "box_offset_relative":true,
+      "box_refinement_porous":true
+    },
+    "boundary_condition":{
+      "ground":{
+        "moving_ground":true,
+        "no_slip_static_ground_patch":true,
+        "ground_zmin_auto":true,
+        "boundary_layer_suction_position_from_belt_xmin": true
+      },
+      "belt":{
+        "opt_belt_system": true,
+        "num_belts": 5,
+        "include_wheel_belt_forces": true,
+        "wheel_belt_location_auto": true
+      },
+      "turbulence_generator":{
+        "activate_body_tg": true,
+        "activate_ground_tg":true
+      }
+    }
+  },
+
+
+  "simulation_parameter": {
+      "inflow_velocity": 38.88,
+      "yaw_angle_vehicle": 0.0,
+      "ground_height": 0,
+      "tyre_merge_distance":0.01,
+      "density": 1.2041,
+      "dynamic_viscosity": 1.8194e-5,
+      "temperature": 20,
+      "specific_gas_constant": 287.05,
+      "simulation_time": 2,
+      "simulation_time_FP":30,
+      "finest_resolution_size": 0.0015,
+      "number_of_resolution": 7,
+      "mach_factor": 2,
+      "num_ramp_up_iter": 200
+    },
+
+
+  "setup":{
+    "domain_bounding_box":[-5, 15, -12, 12, 0, 20],
+    "meshing":{
+      "box_refinement":{
+        "Box_RL1":{"level":1,"box":[-1, 3, -1, 1, -0.2, 1.5]},
+        "Box_RL2":{"level":2,"box":[-0.5, 1.5, -0.75, 0.75, -0.2,1]},
+        "Box_RL3":{"level":3,"box":[-0.3, 1, -0.5, 0.5, -0.2, 0.6]},
+        "Box_RL4":{"level":4,"box":[-0.2, 0.6, -0.25, 0.25, -0.2, 0.5]},
+        "Box_RL5":{"level":5,"box":[-0.1, 0.3, -0.15, 0.15, -0.2, 0.25]}
+      },
+      "part_box_refinement":{
+        "radiator_box":{"level":7,"offset":0.012,"parts":["Porous_"]}
+      },
+      "offset_refinement":{
+        "Offset_RL8":{"level":8,"num_offset":8,"parts":["_RL8"]}
+      },
+      "custom_refinement":{
+        "custom_RL7":{"level":8,"parts":["_CUSTOM_RL7"]}
+      }
+    },
+
+    "boundary_condition_input":{
+      "belts":{
+        "belt_size_wheel":{
+          "x": 0.4,
+          "y": 0.3
+        },
+        "belt_size_center":{
+          "x": 8,
+          "y":1.2
+        },
+        "belt_center_position_fr_lh":{
+          "x": -1.4,
+          "y":-0.74
+        },
+        "belt_center_position_fr_rh":{
+          "x": -1.4,
+          "y":0.74
+        },
+        "belt_center_position_rr_lh":{
+          "x": 1.4,
+          "y":-0.74
+        },
+        "belt_center_position_rr_rh":{
+          "x": 1.4,
+          "y":0.74
+        },
+        "belt_center_position_center":{
+          "x": 0,
+          "y":0
+        }
+      },
+      "boundary_layer_suction_xpos": -1.1
+    }
+
+  }
+}

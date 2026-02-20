@@ -1,0 +1,49 @@
+# ===========================
+# Python
+# ===========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# ===========================
+# 仮想環境
+# ===========================
+my_env/
+my_env_win/
+
+# ===========================
+# Reference data
+# ===========================
+old_files/
+xml_templates/
+
+# ===========================
+# STLデータ（大容量ファイル）
+# ===========================
+ufx_case_setup/stl_data/
+stl_not_used/
+ufx_setting_list.xlsx
+
+# ===========================
+# 出力データ（再生成可能）
+# ===========================
+ufx_case_setup/output_data/stl/
+ufx_case_setup/output_data/obj/
+ufx_case_setup/output_data/cache/
+ufx_case_setup/output_data_bkup/
+
+# ===========================
+# VS Code
+# ===========================
+.vscode/
+
+# ===========================
+# OS
+# ===========================
+.DS_Store
+Thumbs.db
+desktop.ini
