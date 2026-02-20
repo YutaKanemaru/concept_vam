@@ -58,14 +58,28 @@ class STLProcessingPipeline:
                                "geometry_part_ID.json")
 
         if self.options.get("calculate_car_bounding_box"):
-            self.load_or_cache("car_bounding_box",
-                               lambda: self.geometry.calculate_bounding_box(
-                                   self.target_names.get("calculate_car_bounding_box", [""]), mode='include' if not self.options.get("car_bounding_box_with_exclude") else 'exclude' )[0],
-                               "car_bounding_box.json")
-            self.load_or_cache("car_dimention",
-                               lambda: self.geometry.calculate_bounding_box(
-                                   self.target_names.get("calculate_car_bounding_box", [""]), mode='include'if not self.options.get("car_bounding_box_with_exclude") else 'exclude')[1],
-                               "car_dimention.json")
+            mode = 'exclude' if self.options.get("car_bounding_box_with_exclude") else 'include'
+            patterns = self.target_names.get("calculate_car_bounding_box", [""])
+            car_bbox_cache = self.output_dir / "cache" / "car_bounding_box.json"
+            car_dim_cache  = self.output_dir / "cache" / "car_dimention.json"
+            car_bbox_cache.parent.mkdir(parents=True, exist_ok=True)
+            if car_bbox_cache.exists() and car_dim_cache.exists():
+                with open(car_bbox_cache) as f:
+                    self.output_data["car_bounding_box"] = json.load(f)
+                    print(f"[Cache] Loaded car_bounding_box from {car_bbox_cache}")
+                with open(car_dim_cache) as f:
+                    self.output_data["car_dimention"] = json.load(f)
+                    print(f"[Cache] Loaded car_dimention from {car_dim_cache}")
+            else:
+                car_bounding_box, car_dimention = self.geometry.calculate_bounding_box(patterns, mode=mode)
+                self.output_data["car_bounding_box"] = car_bounding_box
+                self.output_data["car_dimention"] = car_dimention
+                with open(car_bbox_cache, "w") as f:
+                    json.dump(car_bounding_box, f, indent=2)
+                    print(f"[Compute] Saved car_bounding_box to {car_bbox_cache}")
+                with open(car_dim_cache, "w") as f:
+                    json.dump(car_dimention, f, indent=2)
+                    print(f"[Compute] Saved car_dimention to {car_dim_cache}")
 
         if self.options.get("generate_bounding_box_list"):
             self.load_or_cache("bounding_box_list",

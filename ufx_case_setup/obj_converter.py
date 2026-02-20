@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 import tempfile
 import trimesh
-from old_files.process_stl_v4 import STLProcessor
+from ufx_case_setup.process_stl import STLProcessor
 
 class STLtoOBJ(STLProcessor):
     def __init__(self,stl_files):

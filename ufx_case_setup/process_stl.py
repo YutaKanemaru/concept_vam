@@ -6,14 +6,9 @@
 
 # External libaries
 import sys
-import pandas as pd
-import ast
-import os
 from stl import mesh
 import numpy as np
 from sklearn.decomposition import PCA
-#from scipy.spatial.distance import cdist
-from sklearn.preprocessing import normalize
 from pathlib import Path
 import re
 import json
@@ -82,18 +77,18 @@ class STLProcessor:
             vertices = []
             for line in file:
                 stripped = line.strip()
-                if stripped.startswith("solid"):
+                if stripped.startswith("endsolid"):
+                    if current_solid and vertices:
+                        solid_vertices.append((current_solid, vertices))
+                    current_solid = None
+                    vertices = []
+                elif stripped.startswith("solid"):
                     if current_solid and vertices:
                         solid_vertices.append((current_solid, vertices))
                     current_solid = stripped.split(" ", 1)[1]
                     vertices = []
                 elif stripped.startswith("vertex"):
                     vertices.append([float(coord) for coord in stripped.split()[1:]])
-                elif stripped.startswith("endsolid"):
-                    if current_solid and vertices:
-                        solid_vertices.append((current_solid, vertices))
-                    current_solid = None
-                    vertices = []
 
         self._cached_solids_vertices[stl_file] = solid_vertices  # キャッシュ保存
         return solid_vertices
@@ -119,17 +114,16 @@ class STLProcessor:
             solid_name = ""
 
             for line in lines:
-                if line.startswith('solid'):
-                    in_solid = True
-                    current_solid = [line]
-                    solid_name = line.strip().split(' ', 1)[1] if len(line.strip().split(' ', 1)) > 1 else ""
-                elif line.startswith('endsolid'):
+                if line.startswith('endsolid'):
                     current_solid.append(line)
                     in_solid = False
                     if match_name(solid_name, patterns, mode=match_mode):
                         collected_solids.extend(current_solid)
                     current_solid = []
-
+                elif line.startswith('solid'):
+                    in_solid = True
+                    current_solid = [line]
+                    solid_name = line.strip().split(' ', 1)[1] if len(line.strip().split(' ', 1)) > 1 else ""
                 elif in_solid:
                     current_solid.append(line)
 
@@ -223,40 +217,18 @@ class STLProcessor:
     
     def get_bounding_box_list(self):
         print("Generating boundary box list for all parts IDs ...")
-        all_solids = {}  
+        all_solids = {}
 
         for stl_file in self.stl_files:
-            current_solid = None
-            vertices = []
-
-            with open(stl_file, 'r') as file:
-                for line in file:
-                    tokens = line.strip().split()
-
-                    if not tokens:
-                        continue
-
-                    if tokens[0] == 'solid':
-                        current_solid = tokens[1] if len(tokens) > 1 else 'unnamed'
-                        vertices = []
-
-                    elif tokens[0] == 'vertex':
-                        vertex = list(map(float, tokens[1:4]))
-                        vertices.append(vertex)
-
-                    elif tokens[0] == 'endsolid':
-                        if current_solid and vertices:
-                            xs, ys, zs = zip(*vertices)
-                            bbox = {
-                                'x': [min(xs), max(xs)],
-                                'y': [min(ys), max(ys)],
-                                'z': [min(zs), max(zs)]
-                            }
-                            bbox_list = bbox['x'] + bbox['y'] + bbox['z']
-                            # ここでsolid名をフラットに格納
-                            all_solids[current_solid] = bbox_list
-                        current_solid = None
-                        vertices = []
+            solids = self.extract_solids_and_vertices(stl_file)  # キャッシュを活用
+            for solid_name, vertices in solids:
+                if vertices:
+                    v_array = np.array(vertices)
+                    xmin, ymin, zmin = v_array.min(axis=0)
+                    xmax, ymax, zmax = v_array.max(axis=0)
+                    all_solids[solid_name] = [float(xmin), float(xmax),
+                                              float(ymin), float(ymax),
+                                              float(zmin), float(zmax)]
 
         return all_solids  # ←ファイル名階層なし
 
@@ -500,7 +472,19 @@ class STLProcessor:
         return porous_info
 
 
-    def create_axis_stl(self,center, axis, length=0.3, radius=0.01, segments=30):
+    @staticmethod
+    def _get_rotation_matrix(axis):
+        """軸ベクトルをZ軸に合わせる回転行列を返す。"""
+        z = axis / np.linalg.norm(axis)
+        up = np.array([0, 0, 1])
+        if np.allclose(z, up):
+            return np.eye(3)
+        x = np.cross(up, z)
+        x /= np.linalg.norm(x)
+        y = np.cross(z, x)
+        return np.stack([x, y, z], axis=1)
+
+    def create_axis_stl(self, center, axis, length=0.3, radius=0.01, segments=30):
         """
         中心と方向ベクトルをもとに、棒状の軸をSTLメッシュで生成する。
 
@@ -514,36 +498,21 @@ class STLProcessor:
         Returns:
         - axis_mesh: `stl.mesh.Mesh` オブジェクト
         """
-        # 両端点
-        p1 = center - axis * (length / 2)
-        p2 = center + axis * (length / 2)
+        direction = axis / np.linalg.norm(axis)
+        p1 = center - direction * (length / 2)
+        p2 = center + direction * (length / 2)
 
-        # 円筒の側面を三角形で生成
         angle = np.linspace(0, 2 * np.pi, segments, endpoint=False)
         circle = np.array([[np.cos(a), np.sin(a), 0] for a in angle]) * radius
 
-        # 回転軸方向に合わせてローカル座標系を回転
-        def get_rotation_matrix(axis):
-            z = axis / np.linalg.norm(axis)
-            up = np.array([0, 0, 1])
-            if np.allclose(z, up):  # 特殊ケース：z軸
-                return np.eye(3)
-            x = np.cross(up, z)
-            x /= np.linalg.norm(x)
-            y = np.cross(z, x)
-            return np.stack([x, y, z], axis=1)
-
-        R = get_rotation_matrix(axis)
+        R = self._get_rotation_matrix(direction)
         circle_rotated = circle @ R.T
-
-        # 上下2つの円
         circle_bottom = p1 + circle_rotated
         circle_top = p2 + circle_rotated
 
         faces = []
         for i in range(segments):
             j = (i + 1) % segments
-            # 側面2枚
             faces.append([circle_bottom[i], circle_top[i], circle_top[j]])
             faces.append([circle_bottom[i], circle_top[j], circle_bottom[j]])
 
@@ -553,7 +522,7 @@ class STLProcessor:
             axis_mesh.vectors[i] = tri
 
         return axis_mesh
-    
+
     def create_axis_pair_stl(self, center, axis, length=0.3, radius=0.01, segments=30):
         """
         指定した軸と、それに直交するベクトルをそれぞれ円柱で描画する。
@@ -566,43 +535,7 @@ class STLProcessor:
         Returns:
         - combined: 2本の軸を合成した stl.mesh.Mesh オブジェクト
         """
-        def get_rotation_matrix(axis):
-            z = axis / np.linalg.norm(axis)
-            up = np.array([0, 0, 1])
-            if np.allclose(z, up):  # z軸と平行なとき
-                return np.eye(3)
-            x = np.cross(up, z)
-            x /= np.linalg.norm(x)
-            y = np.cross(z, x)
-            return np.stack([x, y, z], axis=1)
-
-        def create_single_axis(center, direction):
-            direction = direction / np.linalg.norm(direction)
-            p1 = center - direction * (length / 2)
-            p2 = center + direction * (length / 2)
-            angle = np.linspace(0, 2 * np.pi, segments, endpoint=False)
-            circle = np.array([[np.cos(a), np.sin(a), 0] for a in angle]) * radius
-
-            R = get_rotation_matrix(direction)
-            circle_rotated = circle @ R.T
-            circle_bottom = p1 + circle_rotated
-            circle_top = p2 + circle_rotated
-
-            faces = []
-            for i in range(segments):
-                j = (i + 1) % segments
-                faces.append([circle_bottom[i], circle_top[i], circle_top[j]])
-                faces.append([circle_bottom[i], circle_top[j], circle_bottom[j]])
-
-            data = np.zeros(len(faces), dtype=mesh.Mesh.dtype)
-            axis_mesh = mesh.Mesh(data)
-            for i, tri in enumerate(faces):
-                axis_mesh.vectors[i] = tri
-
-            return axis_mesh
-
-        # 主軸
-        main_axis = create_single_axis(center, axis)
+        main_axis = self.create_axis_stl(center, axis, length, radius, segments)
 
         # 法線方向ベクトルを生成（任意の直交ベクトルを計算）
         if np.allclose(axis, [0, 0, 1]):
@@ -611,9 +544,8 @@ class STLProcessor:
             normal = np.cross(axis, [0, 0, 1])
             normal /= np.linalg.norm(normal)
 
-        normal_axis = create_single_axis(center, normal)
+        normal_axis = self.create_axis_stl(center, normal, length, radius, segments)
 
-        # 2つのメッシュを結合
         combined_data = np.concatenate([main_axis.data, normal_axis.data])
         combined_mesh = mesh.Mesh(combined_data.copy())
 

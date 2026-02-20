@@ -6,7 +6,7 @@ from pathlib import Path
 project_root = Path(__file__).resolve().parent.parent
 sys.path.append(str(project_root))
 
-from old_files import process_stl_v11 as process_stl
+from ufx_case_setup import process_stl
 
 @pytest.mark.parametrize("solids, patterns, mode, expected", [
     # Test regex match
@@ -54,7 +54,7 @@ def test_calculate_boundary_box(tmp_path):
         f.write("endsolid part\n")
 
     processor = process_stl.STLProcessor([stl_path])
-    bbox, length = processor.calculate_boundary_box(["part"], mode="include", target_stl=[stl_path])
+    bbox, length = processor.calculate_bounding_box(["part"], mode="include", target_stl=[stl_path])
     assert bbox == [0.0, 2.0, 0.0, 2.0, 0.0, 2.0]
 
 

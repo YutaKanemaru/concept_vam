@@ -6,7 +6,7 @@ from pathlib import Path
 project_root = Path(__file__).resolve().parent.parent
 sys.path.append(str(project_root))
 
-from old_files import process_stl_v11 as process_stl
+from ufx_case_setup import process_stl
 
 @pytest.mark.parametrize("target, patterns, mode, expected", [
     ("wheel_FL", ["wheel_.*"], "regex", True),

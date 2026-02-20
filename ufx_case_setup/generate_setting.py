@@ -263,9 +263,9 @@ class CarBoundaryBox:
 @dataclass
 class WheelInfo:
     solid_names: List[str]
-    rim_part_names: List[str]
     axis: List[float]
     center: List[float]
+    rim_part_names: Optional[List[str]] = None
 
 @dataclass
 class PorousInfo:
@@ -289,7 +289,13 @@ class GeometryInfo:
             part: bbox for part, bbox in data["bounding_box_list"].items()
         }
         wheel_info = {
-            k: WheelInfo(**v) for k, v in data["wheel_info"].items()
+            k: WheelInfo(
+                solid_names=v["solid_names"],
+                axis=v["axis"],
+                center=v["center"],
+                rim_part_names=v.get("rim_part_names", None),
+            )
+            for k, v in data["wheel_info"].items()
         }
         porous_info = {
             k: PorousInfo(**v) for k, v in data["porous_info"].items()
@@ -403,37 +409,36 @@ class GeometrySectionCalculator:
                 part_list.append(part)
         return part_list
     
-    @staticmethod
-    def calculate_bounding_box(target_bounding_box,car_bounding_box=None,car_dimention=None):
+    def calculate_bounding_box(self, target_bounding_box, car_bounding_box=None, car_dimention=None):
         
-        if setup_option.boundary_condition.ground.ground_zmin_auto:
-            if param_values.tyre_merge_distance == None:
+        if self.setup_option.boundary_condition.ground.ground_zmin_auto:
+            if self.param_values.tyre_merge_distance is None:
                 raise TypeError("Tyre merge distance is required for ground z-min auto calculation")
             else:
-                zmin = geometry_info.car_bounding_box[4]
+                zmin = self.geometry_info.car_bounding_box[4]
         else:
-            if param_values.ground_height == None:
+            if self.param_values.ground_height is None:
                 raise TypeError("Ground height is required for manual definition of ground z-min value.")
             else:
-                zmin = param_values.ground_height
+                zmin = self.param_values.ground_height
         
-        if setup_option.meshing.domain_bounding_box_relative:
-            if car_bounding_box or car_dimention == None:
+        if self.setup_option.meshing.domain_bounding_box_relative:
+            if car_bounding_box is None or car_dimention is None:  # ← 論理バグ修正
                 raise TypeError("Relative bounding box option requires car_bounding_box and car_dimention input.")
             else:
                 domain_bounding_box = []
                 for indx in range(len(car_bounding_box)):
                     if indx == 0 or indx == 1:
-                        domain_bounding_box.append(car_dimention[0]*car_dimention[indx] + car_bounding_box[indx])
+                        domain_bounding_box.append(car_dimention[0] * car_dimention[indx] + car_bounding_box[indx])
                     elif indx == 2 or indx == 3:
-                        domain_bounding_box.append(car_dimention[1]*car_dimention[indx] + car_bounding_box[indx])
+                        domain_bounding_box.append(car_dimention[1] * car_dimention[indx] + car_bounding_box[indx])
                     elif indx == 4:
                         domain_bounding_box.append(zmin)
                     else:
-                        domain_bounding_box.append(car_dimention[2]*car_dimention[indx] + car_bounding_box[indx])
-
-    
-                    
+                        domain_bounding_box.append(car_dimention[2] * car_dimention[indx] + car_bounding_box[indx])
+                return domain_bounding_box  # ← return 追加
+        else:
+            return target_bounding_box  # ← 相対指定でない場合はそのまま返す
                     
 
 
@@ -491,4 +496,3 @@ if __name__ == "__main__":
     with open(output_file,"w",encoding="utf-8") as f:
         json.dump(simulation_section,f,indent=2,ensure_ascii=False)
         json.dump(source_file,f,indent=2,ensure_ascii=False)
-    
