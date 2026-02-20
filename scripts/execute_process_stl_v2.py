@@ -13,8 +13,8 @@ project_root = Path(__file__).resolve().parent.parent
 sys.path.append(str(project_root))
 
 # Importing python modules
-from ufx_case_setup import process_stl_v12 as process_stl
-from ufx_case_setup import obj_converter_v1 as obj_converter
+from ufx_case_setup import process_stl
+from ufx_case_setup import obj_converter
 
 class STLProcessingPipeline:
     def __init__(self, stl_dir, output_dir, options, target_names):

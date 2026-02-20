@@ -12,7 +12,7 @@ import sys
 project_root = Path(__file__).resolve().parent.parent
 sys.path.append(str(project_root))
 
-from ufx_case_setup import generate_setting_v2 as generate_setting
+from ufx_case_setup import generate_setting
 
 
 def load_json_file(file_path):

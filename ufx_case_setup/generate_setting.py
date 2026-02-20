@@ -12,7 +12,7 @@ from typing import List,Dict,Tuple,Optional
 from pathlib import Path
 
 import stl
-from ufx_case_setup import process_stl_v12 as process_stl
+from ufx_case_setup import process_stl
 
 
 ### 
