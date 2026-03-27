@@ -25,6 +25,7 @@ xml_templates/
 # STLデータ（大容量ファイル）
 # ===========================
 ufx_case_setup/stl_data/
+ufx_case_setup/wheel_assembly.stl
 stl_not_used/
 ufx_setting_list.xlsx
 
